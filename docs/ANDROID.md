@@ -1,7 +1,7 @@
 # Android TV and phones
 
 MediaVault connects to SMB, HTTPS WebDAV, and Jellyfin libraries. The same APK
-supports TV remotes and phone touch navigation. The 1.5.0 build 7 feature branch
+supports TV remotes and phone touch navigation. Version 1.5.1 (build 8)
 adds local NFO/XML details and artwork, personal collections, automatic movie
 series, and movie-version grouping alongside browsing, search, playback and photos.
 Local metadata works without an online key. See the [organization guide](MEDIA-GUIDE.md#use-local-artwork-and-details).
