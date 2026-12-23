@@ -65,8 +65,8 @@ android {
 
     buildTypes {
         release {
-            // smbj pulls in BouncyCastle/Kerberos classes that R8 cannot shrink safely.
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (releaseSigningEnabled) {
                 signingConfig = signingConfigs.getByName("release")
             }

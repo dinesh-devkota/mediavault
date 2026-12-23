@@ -12,6 +12,7 @@ on:
       - "scripts/start_webdav_fixture.sh"
       - "scripts/nas-test-requirements.txt"
       - "scripts/test_android_runtime.sh"
+      - "scripts/verify_android_release.py"
       - "scripts/test_jellyfin_fixture.py"
       - "scripts/start_plex_fixture.sh"
       - "scripts/plex_fixture.py"
@@ -27,6 +28,7 @@ on:
       - "scripts/start_webdav_fixture.sh"
       - "scripts/nas-test-requirements.txt"
       - "scripts/test_android_runtime.sh"
+      - "scripts/verify_android_release.py"
       - "scripts/test_jellyfin_fixture.py"
       - "scripts/start_plex_fixture.sh"
       - "scripts/plex_fixture.py"
@@ -57,6 +59,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Test, lint and build community app
         run: ./gradlew --no-daemon --max-workers=4 :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:lintRelease :app:assembleRelease :app:bundleRelease
+      - name: Verify renamed application classes in both release packages
+        run: python3 ../scripts/verify_android_release.py --community
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -67,7 +71,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cinevault-androidtv-community-unsigned
-          path: android/app/build/outputs/bundle/release/*.aab
+          path: android/app/build/outputs/community/*.aab
           if-no-files-found: error
       - name: Upload reports on failure
         if: failure()

@@ -106,6 +106,16 @@ private media names from diagnostics.
 
 ## Release bundles
 
+Android phone, TV and Fire OS release APKs and bundles run R8 before signing.
+Debug builds retain their original names. The release rules preserve dynamic SMB
+and cryptography providers. CI checks application class definitions inside both
+packages against the R8 mapping before uploading the unsigned bundle.
+Archive `android/app/build/outputs/mapping/release/mapping.txt` privately with
+each shipped version for crash retracing. Do not publish the mapping separately.
+Verify NAS login, library access and playback on a disposable device with the
+minified APK before distribution.
+
+
 From `android`, create an unsigned Android App Bundle:
 
 ```powershell
@@ -113,7 +123,7 @@ From `android`, create an unsigned Android App Bundle:
 ```
 
 The output is `android/app/build/outputs/bundle/release/app-release.aab`.
-Android CI uploads it as `cinevault-androidtv-community-unsigned`.
+The original AAB embeds the mapping. Android CI removes it from a separate unsigned copy and uploads that copy as `cinevault-androidtv-community-unsigned`.
 An unsigned bundle is not ready for Google Play distribution.
 
 For a signed bundle, securely configure these environment variables:
